@@ -6,8 +6,10 @@ test('intraction with tables', async({page})=>{
     await expect(table1).toBeVisible();
     const rows=table1.getByRole('row');
     await expect(rows).toHaveCount(5);
-    const doeRow=table1.getByRole('row').filter({hasText:'Doe'});
+    const doeRow=rows.filter({hasText:'jdoe@hotmail.com'});
     await expect(doeRow).toHaveCount(1);
-    await expect(doeRow).toHaveText('Doe');
-    await expect(doeRow).toHaveText('http://www.jdoe.com');
+    await expect(doeRow).toContainText('Doe');
+    await expect(doeRow).toContainText('Jason');
+    const editLink=doeRow.getByRole('link', {name:'edit'});
+    await expect(editLink).toBeVisible();
 });
